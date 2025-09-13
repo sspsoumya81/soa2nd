@@ -1,0 +1,368 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+/* General */
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: #0d0d0d;
+  color: #f5f5f5;
+  scroll-behavior: smooth;
+}
+
+/* Navbar */
+.navbar {
+  position: sticky;
+  top: 0;
+  background: rgba(13, 13, 13, 0.85);
+  backdrop-filter: blur(10px);
+  padding: 1rem 2rem;
+  z-index: 1000;
+}
+
+.navbar ul {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar li {
+  margin-right: 1rem;
+}
+
+.navbar a {
+  color: #ffb703;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.navbar a:hover {
+  color: #ffffff;
+}
+
+.signin-btn {
+  background: none;
+  border: 2px solid #ffb703;
+  padding: 0.5rem 1rem;
+  color: #ffb703;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.signin-btn:hover {
+  background: #ffb703;
+  color: #0d0d0d;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 5%;
+  overflow: hidden;
+}
+
+.hero video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  filter: brightness(0.6);
+}
+
+.overlay {
+  position: relative;
+  padding: 2rem;
+  color: #ffb703;
+  max-width: 600px;
+  z-index: 1;
+  animation: fadeIn 1.5s ease-in-out;
+}
+
+.overlay h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.overlay button {
+  padding: 0.8rem 1.5rem;
+  background-color: #219ebc;
+  border: none;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background 0.3s ease;
+}
+
+.overlay button:hover {
+  background-color: #ffb703;
+  color: #0d0d0d;
+}
+
+/* Sections */
+.grid-section {
+  padding: 60px 30px;
+  text-align: center;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+  padding-top: 30px;
+  justify-items: center;
+}
+
+/* Cards */
+.card {
+  background: #1a1a1a;
+  border-radius: 12px;
+  overflow: hidden;
+  width: 100%;
+  max-width: 300px;
+  box-shadow: 0 4px 12px rgba(255, 183, 3, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeUp 0.8s ease forwards;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(255, 183, 3, 0.3);
+}
+
+.card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.card:hover img {
+  transform: scale(1.05);
+}
+
+.card h3 {
+  color: #ffb703;
+  margin: 10px 0;
+  transition: color 0.3s ease;
+}
+
+.card:hover h3 {
+  color: #ffffff;
+}
+
+.card p {
+  padding: 0 15px;
+  font-size: 0.95rem;
+  transition: color 0.3s ease;
+}
+
+.card:hover p {
+  color: #ccc;
+}
+
+.card button,
+.explore-btn {
+  margin: 10px;
+  padding: 10px 18px;
+  background: #219ebc;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card button:hover,
+.explore-btn:hover {
+  background: #ffb703;
+  color: #0d0d0d;
+  box-shadow: 0 0 10px rgba(255, 183, 3, 0.5);
+}
+
+.explore-btn {
+  display: inline-block;
+  animation: pulse 2s infinite;
+  text-decoration: none;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  justify-content: center;
+  align-items: center;
+  animation: fadeInModal 0.4s ease-out;
+}
+
+.modal-content {
+  background: #1a1a1a;
+  padding: 2rem;
+  border-radius: 10px;
+  width: 320px;
+  text-align: center;
+  box-shadow: 0 0 10px rgba(255, 183, 3, 0.5);
+  animation: popUp 0.4s ease-out;
+}
+
+.modal-content h2 {
+  color: #ffb703;
+}
+
+.modal-content input,
+.modal-content button {
+  width: 100%;
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 5px;
+  border: none;
+}
+
+.modal-content button {
+  background: #b2bc21;
+  color: white;
+}
+
+.modal-content button:hover {
+  background: #ffb703;
+  color: #0d0d0d;
+}
+
+.close-btn {
+  float: right;
+  font-size: 1.5rem;
+  color: #ffb703;
+  cursor: pointer;
+}
+
+/* Footer */
+footer {
+  padding: 20px;
+  background: #222;
+  color: white;
+  text-align: center;
+}
+
+.social-icons a {
+  margin: 0 10px;
+  color: white;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #ffb703;
+}
+
+/* Feedback (Unchanged as requested) */
+.feedback-container {
+  max-width: 600px;
+  margin: 40px auto;
+  background: #1e1d1d;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.feedback-container h2 {
+  text-align: center;
+  color: #d6dce1;
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin: 12px 0 6px;
+  font-weight: bold;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  margin-top: 15px;
+  width: 100%;
+  padding: 12px;
+  background: #eac534;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background: #219150;
+}
+
+.feedback-display {
+  margin-top: 25px;
+  padding: 15px;
+  background: #eafaf1;
+  border: 1px solid #bfe5d3;
+  border-radius: 8px;
+  display: none;
+  color: black;
+}
+
+/* Animations */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInModal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popUp {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

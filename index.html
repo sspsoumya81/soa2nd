@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sikkim Monasteries</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="chatbot.css" />
+  <link rel="stylesheet" href="weather.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#monasteries">Monasteries</a></li>
+      <li><a href="#virtual">Virtual Tours</a></li>
+      <li><a href="#audio">Audio & Chants</a></li>
+      <li><a href="#guide">Find a Guide</a></li>
+      <li><a href="#weather">Weather</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><button id="openModal" class="signin-btn">Sign In</button></li>
+    </ul>
+  </nav>
+
+  <section id="home" class="hero">
+    <video autoplay muted loop>
+      <source src="/VIDEO-2025-09-12-00-55-09.mp4" type="video/mp4">
+      <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <div class="overlay">
+      <h1>Discover the Monasteries of Sikkim</h1>
+      <button onclick="document.getElementById('monasteries').scrollIntoView({behavior:'smooth'})">Explore Now</button>
+    </div>
+  </section>
+
+  <section id="monasteries" class="grid-section">
+    <h2>Explore Sikkim’s Sacred Monasteries</h2>
+    <div class="card-grid" id="monasteryCards"></div>
+  </section>
+
+  <section id="virtual" class="grid-section">
+    <h2>Virtual Tour</h2>
+    <div class="tour-container">
+      <iframe src="https://www.example.com/360-tour" frameborder="0"></iframe>
+    </div>
+  </section>
+
+  <section id="audio" class="grid-section">
+    <h2>Audio & Chants</h2>
+    <div class="audio-container">
+      <div class="chant-player">
+        <h3>🎵 Monastery Chants</h3>
+        <div class="chant-controls">
+          <button id="playChantAudio" class="play-btn">▶️ Play Om Mani Padme Hum</button>
+          <button id="stopChantAudio" class="stop-btn" style="display:none;">⏹️ Stop</button>
+        </div>
+        <audio id="chantAudioPlayer" preload="auto">
+          <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" type="audio/wav">
+          Your browser does not support the audio element.
+        </audio>
+      </div>
+      
+      <div class="translation-section">
+        <h3>🌐 Live Chant Translation</h3>
+        <div class="translation-controls">
+          <select id="translateFrom">
+            <option value="tibetan">Tibetan</option>
+            <option value="sanskrit">Sanskrit</option>
+          </select>
+          <span>to</span>
+          <select id="translateTo">
+            <option value="english">English</option>
+            <option value="hindi">Hindi</option>
+          </select>
+          <button onclick="translateChant()">Translate</button>
+        </div>
+        <div id="translationResult" class="translation-result" style="background: #f0f8ff; padding: 15px; border-radius: 10px; border-left: 4px solid #667eea;">
+          <p><strong>📜 Original:</strong> <span id="originalText" style="color: #667eea; font-weight: bold;">Om Mani Padme Hum</span></p>
+          <p><strong>✨ Translation:</strong> <span id="translatedText" style="color: #28a745; font-weight: bold;">The jewel in the lotus</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide" class="grid-section">
+    <h2>Find a Local Guide</h2>
+    <div class="form-wrapper">
+      <form id="guideForm">
+        <label for="language">Language:</label>
+        <select id="language"><option>English</option><option>Hindi</option></select>
+
+        <label for="budget">Budget:</label>
+        <select id="budget"><option>₹500-₹1000</option><option>₹1000-₹2000</option></select>
+
+        <label for="interest">Interest:</label>
+        <select id="interest"><option>History</option><option>Spirituality</option></select>
+
+        <button type="submit">Search</button>
+      </form>
+    </div>
+    <div class="card-grid" id="guideCards"></div>
+  </section>
+
+  <section id="weather" class="grid-section">
+    <h2>Weather</h2>
+    <div id="weatherWidget">Loading weather...</div>
+  </section>
+
+  <div id="regModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" id="closeModal">&times;</span>
+      <h2>Register / Sign In</h2>
+      <form id="signinForm">
+        <input type="text" id="username" placeholder="Username" required />
+        <input type="email" placeholder="Email" required />
+        <input type="password" placeholder="Password" required />
+        <button type="submit">Register</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="monasteryModal" class="modal fade-in">
+    <div class="modal-content">
+      <span class="close-btn" id="closeMonasteryModal">&times;</span>
+      <h2 id="modalTitle">Monastery Title</h2>
+      <p><strong>Location:</strong> <span id="modalLocation">Sikkim</span></p>
+      <p id="modalDescription">Monastery description...</p>
+      <p><strong>Weather:</strong> <span id="modalWeather">18°C</span></p>
+      <p><strong>Audio Charts:</strong> <span style="color:limegreen;">Available</span></p>
+      <button id="playChartBtn">▶️ Play Chart</button>
+      <br /><br />
+      <a href="#" id="downloadLink" class="download-btn" download>⬇ Download Archive</a>
+    </div>
+  </div>
+
+  <section id="feedback">
+    <div class="feedback-container">
+      <h2> Feedback </h2>
+      <form id="feedbackForm">
+        <label for="name">Name:</label>
+        <input type="text" id="name" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" required>
+
+        <label for="rating">Rating:</label>
+        <select id="rating" required>
+          <option value="">--Select--</option>
+          <option value="⭐">⭐</option>
+          <option value="⭐⭐">⭐⭐</option>
+          <option value="⭐⭐⭐">⭐⭐⭐</option>
+          <option value="⭐⭐⭐⭐">⭐⭐⭐⭐</option>
+          <option value="⭐⭐⭐⭐⭐">⭐⭐⭐⭐⭐</option>
+        </select>
+
+        <label for="comments">Comments:</label>
+        <textarea id="comments" rows="4" required></textarea>
+
+        <button type="submit">Submit Feedback</button>
+      </form>
+
+      <div class="feedback-display" id="feedbackDisplay">
+        <h3>Thank you for your feedback! </h3>
+        <p><strong>Name:</strong> <span id="displayName"></span></p>
+        <p><strong>Email:</strong> <span id="displayEmail"></span></p>
+        <p><strong>Rating:</strong> <span id="displayRating"></span></p>
+        <p><strong>Comments:</strong> <span id="displayComments"></span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Chatbot -->
+  <div id="chatbot" class="chatbot">
+    <div id="chatbotHeader" class="chatbot-header">
+      <span>🤖 Monastery AI Assistant</span>
+      <button id="closeChatbot">×</button>
+    </div>
+    <div id="chatbotMessages" class="chatbot-messages">
+      <div class="bot-message">
+        <span class="bot-avatar">🤖</span>
+        <div class="message-content">
+          <p>Hello! I'm your Monastery AI Assistant. Ask me about:</p>
+          <ul>
+            <li>Monastery history & significance</li>
+            <li>Best visiting times & weather</li>
+            <li>Travel directions & tips</li>
+            <li>Buddhist teachings & meditation</li>
+          </ul>
+          <p><strong>Try asking:</strong></p>
+          <ul>
+            <li>"Tell me about Rumtek monastery"</li>
+            <li>"What's the weather like?"</li>
+            <li>"How do I visit monasteries?"</li>
+            <li>"Teach me about meditation"</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="chatbot-input">
+      <input type="text" id="chatInput" placeholder="Ask about monasteries..." />
+      <button id="sendMessage">Send</button>
+    </div>
+  </div>
+  
+  <button id="openChatbot" class="chatbot-toggle">🤖 Chat with AI</button>
+
+  <footer>
+    <p>©️ 2025 Sikkim Tourism</p>
+    <div class="social-icons">
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="#">YouTube</a>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

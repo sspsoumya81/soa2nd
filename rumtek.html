@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rumtek Monastery - Cultural Heritage</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f6f2;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23f8f6f2"/><path d="M0,0 L100,100 M100,0 L0,100" stroke="%23e8e4dc" stroke-width="0.5"/></svg>');
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #8e7d5b 0%, #6b5d3f 100%);
+            color: white;
+            padding: 1rem 0;
+            position: relative;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Noto Serif', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo span {
+            color: #ffd700;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #ffd700;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 500px;
+            position: relative;
+            margin-bottom: 3rem;
+            overflow: hidden;
+        }
+        
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c57e32f8-e277-4d39-9011-0d4f680a1048.png') no-repeat center center/cover;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        .hero-content h1 {
+            font-family: 'Noto Serif', serif;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin-bottom: 2rem;
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 4rem 0;
+        }
+        
+        section h2 {
+            font-family: 'Noto Serif', serif;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #6b5d3f;
+            text-align: center;
+            position: relative;
+        }
+        
+        section h2:after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #8e7d5b;
+            margin: 10px auto;
+        }
+        
+        .section-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .text-content {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .image-content {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+        
+        .monastery-image {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Chants Section */
+        .chants-section {
+            background-color: #f0ede6;
+        }
+        
+        .chant-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .chant-icon {
+            font-size: 2.5rem;
+            color: #8e7d5b;
+            margin-bottom: 1rem;
+        }
+        
+        .chant-item h3 {
+            color: #6b5d3f;
+            margin-bottom: 1rem;
+        }
+        
+        /* Manuscripts Section */
+        .manuscripts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .manuscript-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        
+        .manuscript-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .manuscript-image {
+            width: 100%;
+            height: 200px;
+            background-color: #e8e4dc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #8e7d5b;
+            font-size: 3rem;
+        }
+        
+        .manuscript-content {
+            padding: 1.5rem;
+        }
+        
+        .manuscript-content h3 {
+            color: #6b5d3f;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Visit Info */
+        .visit-info {
+            background: linear-gradient(135deg, #8e7d5b 0%, #6b5d3f 100%);
+            color: white;
+            text-align: center;
+            padding: 4rem 0;
+        }
+        
+        .visit-info h2 {
+            color: white;
+        }
+        
+        .visit-info h2:after {
+            background: #ffd700;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .info-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+        
+        .info-item h3 {
+            margin-bottom: 1rem;
+            color: #ffd700;
+        }
+        
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 3rem 0 1rem;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #ffd700;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 1rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            section h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        .prayer-flag {
+            position: absolute;
+            width: 40px;
+            height: 60px;
+            background: linear-gradient(to bottom, blue, white, red, green, yellow);
+            clip-path: polygon(0 0, 100% 0, 80% 100%, 20% 100%);
+            opacity: 0.8;
+        }
+        
+        .flag-1 {
+            top: 10%;
+            left: 10%;
+        }
+        
+        .flag-2 {
+            top: 20%;
+            right: 15%;
+        }
+        
+        .flag-3 {
+            bottom: 15%;
+            left: 20%;
+        }
+        
+        /* Decorative elements */
+        .dharma-wheel {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='none' stroke='%236b5d3f' stroke-width='2'/%3E%3Ccircle cx='50' cy='50' r='15' fill='none' stroke='%236b5d3f' stroke-width='2'/%3E%3Cpath d='M50,5 V95 M50,5 V95' stroke='%236b5d3f' stroke-width='2' transform='rotate(45 50 50)'/%3E%3Cpath d='M50,5 V95 M50,5 V95' stroke='%236b5d3f' stroke-width='2' transform='rotate(90 50 50)'/%3E%3Cpath d='M50,5 V95 M50,5 V95' stroke='%236b5d3f' stroke-width='2' transform='rotate(135 50 50)'/%3E%3C/svg%3E") no-repeat center;
+            margin: 0 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">Rumtek <span>Monastery</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#chants">Chants</a></li>
+                    <li><a href="#manuscripts">Manuscripts</a></li>
+                    <li><a href="#visit">Visit</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="hero-image"></div>
+        <div class="hero-content">
+            <h1>Rumtek Monastery</h1>
+            <p>A Sacred Sanctuary of Tibetan Buddhism in the Himalayas</p>
+            <div class="dharma-wheel"></div>
+        </div>
+    </div>
+
+    <section id="about" class="container">
+        <h2>About Rumtek Monastery</h2>
+        <div class="section-content">
+            <div class="text-content">
+                <p>Rumtek Monastery, also known as the Dharmachakra Centre, is one of the most significant Tibetan Buddhist monasteries outside Tibet. Located near Gangtok, Sikkim, India, it serves as the seat of the Karma Kagyu lineage.</p>
+                <p>Originally built in the 16th century by Wangchuk Dorje, the 9th Karmapa Lama, the monastery was in ruins until the 16th Karmapa, Rangjung Rigpe Dorje, rebuilt it in the 1960s after fleeing Tibet.</p>
+                <p>The monastery complex includes a beautiful main shrine temple, a monastic college, a retreat center, and the stunning Golden Stupa containing precious relics. The architecture reflects traditional Tibetan design, with intricate murals, thangka paintings, and sacred art adorning the walls.</p>
+                <p>Today, Rumtek serves as a major center for Buddhist learning and practice, attracting pilgrims and visitors from around the world who come to experience its spiritual ambience and rich cultural heritage.</p>
+            </div>
+            <div class="image-content">
+                <div class="prayer-flag flag-1"></div>
+                <div class="prayer-flag flag-2"></div>
+                <div class="prayer-flag flag-3"></div>
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/dc3b99df-30f8-4ccc-aafc-050564e2024b.png" alt="Exterior view of Rumtek Monastery with traditional Tibetan architecture and mountain backdrop" class="monastery-image">
+            </div>
+        </div>
+    </section>
+
+    <section id="chants" class="chants-section">
+        <div class="container">
+            <h2>Sacred Chants & Rituals</h2>
+            <div class="chant-item">
+                <div class="chant-icon">𓃦</div>
+                <h3>Om Mani Padme Hum</h3>
+                <p>The six-syllable mantra of Avalokiteshvara, the bodhisattva of compassion, is chanted repeatedly by monks during meditation and prayer sessions. This mantra is believed to invoke compassion and purify negative karma.</p>
+            </div>
+            <div class="chant-item">
+                <div class="chant-icon">𓃦</div>
+                <h3>Green Tara Mantra</h3>
+                <p>Om Tare Tuttare Ture Svaha - the mantra of Green Tara, the female bodhisattva of compassionate action. Her practice is particularly important in the Karma Kagyu lineage and is chanted for protection and removal of obstacles.</p>
+            </div>
+            <div class="chant-item">
+                <div class="chant-icon">𓃦</div>
+                <h3>Mahakala Prayers</h3>
+                <p>Protective chants dedicated to Mahakala, the dharma protector. These powerful rituals are performed to remove obstacles to practice and create favorable conditions for spiritual development.</p>
+            </div>
+            <div class="chant-item">
+                <div class="chant-icon">𓃦</div>
+                <h3>Monastic Debate Chants</h3>
+                <p>Unique rhythmic chants used during philosophical debates, a key educational method in Tibetan Buddhist monasteries. These debates help monks refine their understanding of complex Buddhist philosophy.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="manuscripts" class="container">
+        <h2>Sacred Manuscripts & Texts</h2>
+        <div class="manuscripts-grid">
+            <div class="manuscript-card">
+                <div class="manuscript-image">📜</div>
+                <div class="manuscript-content">
+                    <h3>Kangyur</h3>
+                    <p>The translated words of the Buddha, comprising 108 volumes containing sutras and tantras. These sacred texts form the foundation of Buddhist philosophy and practice.</p>
+                </div>
+            </div>
+            <div class="manuscript-card">
+                <div class="manuscript-image">📜</div>
+                <div class="manuscript-content">
+                    <h3>Tengyur</h3>
+                    <p>Commentaries on the Buddha's teachings by Indian masters, comprising 225 volumes. These texts provide detailed explanations and interpretations of the Buddhist canon.</p>
+                </div>
+            </div>
+            <div class="manuscript-card">
+                <div class="manuscript-image">📜</div>
+                <div class="manuscript-content">
+                    <h3>Terma Texts</h3>
+                    <p>Hidden treasures revealed by tertöns (treasure revealers), specific to the Nyingma and Kagyu lineages. These texts contain special meditation practices and teachings.</p>
+                </div>
+            </div>
+            <div class="manuscript-card">
+                <div class="manuscript-image">📜</div>
+                <div class="manuscript-content">
+                    <h3>Mahamudra Texts</h3>
+                    <p>Core meditation manuals of the Karma Kagyu lineage, focusing on the direct realization of the nature of mind. These texts guide advanced practitioners toward enlightenment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="visit" class="visit-info">
+        <div class="container">
+            <h2>Plan Your Visit</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <h3>Location</h3>
+                    <p>Rumtek Monastery<br>Gangtok, Sikkim, India<br>24 km from Gangtok city</p>
+                </div>
+                <div class="info-item">
+                    <h3>Visiting Hours</h3>
+                    <p>6:00 AM - 6:00 PM daily<br>Morning prayers: 6:30 AM<br>Evening prayers: 3:00 PM</p>
+                </div>
+                <div class="info-item">
+                    <h3>Best Time to Visit</h3>
+                    <p>March to June and<br>September to November<br>Avoid monsoon season (July-August)</p>
+                </div>
+                <div class="info-item">
+                    <h3>Etiquette</h3>
+                    <p>Dress modestly<br>Remove shoes in temple areas<br>No photography in main shrine<br>Maintain silence</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Rumtek Monastery</h3>
+                    <p>Dharmachakra Centre<br>Rumtek, Sikkim, India</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>Email: info@rumtekmonastery.org<br>Phone: +91 XXXXX XXXXX</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <p>Prayer Schedule<br>Events Calendar<br>Study Programs</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>©️ 2023 Rumtek Monastery. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
